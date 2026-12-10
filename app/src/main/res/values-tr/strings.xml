@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Arayan Notu</string>
+    <string name="section_permissions">İzinler</string>
+    <string name="section_settings">Ayarlar</string>
+    <string name="section_privacy">Gizlilik</string>
+    <string name="grant">İzin ver</string>
+    <string name="granted">Verildi</string>
+    <string name="not_granted">Verilmedi</string>
+    <string name="perm_contacts">Rehber</string>
+    <string name="perm_contacts_desc">Arayan kişinin rehberdeki not alanını okumak için gerekli.</string>
+    <string name="perm_phone">Telefon durumu</string>
+    <string name="perm_phone_desc">Aramanın açıldığını/bittiğini anlamak için kullanılır. Numara buradan okunmaz.</string>
+    <string name="perm_overlay">Diğer uygulamaların üzerinde göster</string>
+    <string name="perm_overlay_desc">Not banner\'ını arama ekranının üstünde göstermek için gerekli.</string>
+    <string name="perm_role">Arayan kimliği ve spam uygulaması</string>
+    <string name="perm_role_desc">Gelen numarayı görmek için gerekli. Aramalar asla engellenmez.</string>
+    <string name="perm_role_unavailable">Bu cihazda desteklenmiyor</string>
+    <string name="perm_battery">Pil optimizasyonu</string>
+    <string name="perm_battery_desc">İsteğe bağlı. Muaf tutmak bazı telefonlarda banner\'ı daha güvenilir yapar. Listeyi açıp \"Optimize etme\"yi seçin.</string>
+    <string name="setting_ringing">Çalarken göster</string>
+    <string name="setting_ringing_desc">Telefon çalmaya başlayınca notu göster.</string>
+    <string name="setting_answered">Açınca göster</string>
+    <string name="setting_answered_desc">Görüşme süresince notu ekranda tut.</string>
+    <string name="test_button">Test et (kişi seç)</string>
+    <string name="test_desc">Seçilen kişinin notunu 10 saniye gösterir.</string>
+    <string name="test_no_note">Bu kişinin notu yok.</string>
+    <string name="test_need_perms">Önce rehber ve üstte gösterme izinlerini verin.</string>
+    <string name="privacy_text">Arayan Notu tamamen cihazınızda çalışır. Rehber notları ve telefon numaraları yalnızca banner\'ı göstermek için yerel olarak okunur; hiçbir veri toplanmaz, sunucuya gönderilmez veya paylaşılmaz. Uygulamanın internet izni yoktur.</string>
+    <string name="close">Kapat</string>
+    <string name="unknown_caller">Bilinmeyen</string>
+</resources>
