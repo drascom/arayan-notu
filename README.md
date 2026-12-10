@@ -8,6 +8,15 @@ Gelen aramada, arayan kişinin rehberdeki **Not** alanını ekranın üstünde b
 - Kişinin notu yoksa banner gösterilmez. Giden aramalarda gösterilmez.
 - "Test et" ile rehberden kişi seçip notunu 10 sn görebilirsiniz.
 
+## Kurulum (APK)
+1. GitHub **Releases** sayfasından `arayan-notu-v0.1.0.apk` dosyasını indirin.
+2. Android'de istendiğinde tarayıcı/dosya yöneticisi için **"Bilinmeyen kaynaklardan yükleme"**ye izin verin.
+3. APK'yı açıp kurun, uygulamayı açın ve istenen izinleri verin.
+
+> Bu sürüm **debug imzalı bir önizlemedir**. İleride Play Store sürümüne geçerken imza farklı olacağı için bu sürümü **kaldırıp** Play Store'dan yeniden kurmanız gerekir.
+
+**Huawei / Xiaomi (ve benzeri) cihazlar:** Ayarlar'da uygulama için **"Uygulama başlatma" / "Otomatik başlatma"** iznini açın (ve pil kısıtlamasını kaldırın); aksi halde sistem uygulamayı durdurabilir ve banner görünmeyebilir.
+
 ## Nasıl çalışır
 - `CallerScreeningService` (arayan kimliği/spam rolü): gelen numarayı alır, aramayı **asla engellemez**.
 - `PhoneStateReceiver` (manifest, `PHONE_STATE`): çalma/açılma/bitiş durumlarını izler. Foreground service kullanılmaz (bildirim yok, Play FGS politikası gerekmez).
@@ -47,3 +56,6 @@ keyPassword=...
 ```
 
 `keystore.properties` yoksa release imzasız derlenir.
+
+## Lisans
+MIT — bkz. [LICENSE](LICENSE).
