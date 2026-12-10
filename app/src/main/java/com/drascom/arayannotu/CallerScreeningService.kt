@@ -27,8 +27,9 @@ class CallerScreeningService : CallScreeningService() {
 
         val ctx = applicationContext
         scope.launch {
-            if (!AppSettings.get(ctx).showWhileRinging) return@launch
-            val note = withContext(Dispatchers.IO) { ContactNotes.forNumber(ctx, number) } ?: return@launch
+            val settings = AppSettings.get(ctx)
+            if (!settings.showWhileRinging) return@launch
+            val note = withContext(Dispatchers.IO) { ContactNotes.forNumber(ctx, number, settings) } ?: return@launch
             // Arama bu arada bittiyse gösterme
             if (CallStore.recentIncomingNumber(ctx) == number) OverlayBanner.show(ctx, note)
         }

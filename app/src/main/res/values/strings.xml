@@ -23,10 +23,27 @@
     <string name="setting_answered">Show when answered</string>
     <string name="setting_answered_desc">Keep the note on screen during the call.</string>
     <string name="test_button">Test (pick a contact)</string>
-    <string name="test_desc">Shows the selected contact\'s note for 10 seconds.</string>
-    <string name="test_no_note">This contact has no note.</string>
+    <string name="test_desc">Shows the selected contact\'s banner for 10 seconds using the settings above.</string>
+    <string name="test_no_note">Nothing to show for this contact with the current settings.</string>
     <string name="test_need_perms">Grant contacts and overlay permissions first.</string>
     <string name="privacy_text">Caller Note works entirely on your device. Contact notes and phone numbers are only read locally to show the banner; nothing is collected, stored on a server or shared. The app has no internet permission.</string>
     <string name="close">Close</string>
-    <string name="unknown_caller">Unknown</string>
+    <string name="section_fields">Information to show</string>
+    <string name="fields_desc">Choose which contact fields appear on the banner. The banner is shown only if at least one selected field (other than photo and name) has a value.</string>
+    <string name="setting_only_with_note">Only for contacts with a note</string>
+    <string name="setting_only_with_note_desc">Don\'t show the banner if the contact has no note.</string>
+    <string name="banner_label" translatable="false">%1$s:</string>
+    <string name="field_photo">Photo</string>
+    <string name="field_name">Name</string>
+    <string name="field_note">Note</string>
+    <string name="field_company">Company</string>
+    <string name="field_job_title">Job title</string>
+    <string name="field_nickname">Nickname</string>
+    <string name="field_groups">Groups / labels</string>
+    <string name="field_email">Email</string>
+    <string name="field_address">Address</string>
+    <string name="field_birthday">Birthday</string>
+    <string name="field_website">Website</string>
+    <string name="field_relation">Relation</string>
+    <string name="field_phone_label">Number label</string>
 </resources>

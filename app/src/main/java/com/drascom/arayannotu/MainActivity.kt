@@ -30,6 +30,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -102,7 +103,8 @@ private fun SettingsScreen() {
     val pickLauncher = rememberLauncherForActivityResult(ActivityResultContracts.PickContact()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
-            val note = withContext(Dispatchers.IO) { ContactNotes.forContactUri(ctx, uri) }
+            val current = AppSettings.get(ctx)
+            val note = withContext(Dispatchers.IO) { ContactNotes.forContactUri(ctx, uri, current) }
             if (note == null) {
                 Toast.makeText(ctx, R.string.test_no_note, Toast.LENGTH_SHORT).show()
             } else {
@@ -162,6 +164,22 @@ private fun SettingsScreen() {
                 scope.launch { AppSettings.setShowWhenAnswered(ctx, it) }
             }
 
+            SectionTitle(stringResource(R.string.section_fields))
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(R.string.fields_desc), style = MaterialTheme.typography.bodySmall)
+                    SwitchRow(R.string.setting_only_with_note, R.string.setting_only_with_note_desc, settings.onlyWithNote) {
+                        scope.launch { AppSettings.setOnlyWithNote(ctx, it) }
+                    }
+                    HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                    BannerField.entries.forEach { field ->
+                        SwitchRow(field.labelRes, null, field in settings.fields) {
+                            scope.launch { AppSettings.setField(ctx, field, it) }
+                        }
+                    }
+                }
+            }
+
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
                     Text(stringResource(R.string.test_desc), style = MaterialTheme.typography.bodyMedium)
@@ -216,11 +234,11 @@ private fun PermissionRow(
 }
 
 @Composable
-private fun SwitchRow(titleRes: Int, descRes: Int, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun SwitchRow(titleRes: Int, descRes: Int?, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(titleRes), style = MaterialTheme.typography.titleSmall)
-            Text(stringResource(descRes), style = MaterialTheme.typography.bodySmall)
+            if (descRes != null) Text(stringResource(descRes), style = MaterialTheme.typography.bodySmall)
         }
         Switch(checked = checked, onCheckedChange = onChange)
     }
