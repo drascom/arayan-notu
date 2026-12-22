@@ -13,6 +13,7 @@ import android.util.TypedValue
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.ImageView
@@ -20,10 +21,21 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlin.math.abs
 
-/** Ekranın üstünde gösterilen, sürüklenebilir not banner'ı. Yalnızca ana thread'den çağrılmalı. */
+/** Arama ekranının üzerinde gösterilen, sürüklenebilir not banner'ı. Yalnızca ana thread'den çağrılmalı. */
 object OverlayBanner {
 
+    // Sistem arama ekranında ad/numara ~%32'de biter, düğmeler ~%58'de başlar; banner araya sığar.
+    private const val DEFAULT_TOP = 0.34f
+    private const val MAX_HEIGHT = 0.22f
+    private const val MAX_HEIGHT_LANDSCAPE = 0.6f
+
+    private val saveScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var view: View? = null
     private var params: WindowManager.LayoutParams? = null
     private val handler = Handler(Looper.getMainLooper())
@@ -34,8 +46,20 @@ object OverlayBanner {
 
     fun canShow(context: Context): Boolean = Settings.canDrawOverlays(context)
 
-    /** @param autoHideMs 0 ise otomatik kapanmaz. */
-    fun show(context: Context, content: BannerContent, autoHideMs: Long = 0L) {
+    /**
+     * @param savedTop kullanıcının seçtiği üst kenar oranı (dikey ekran); null ise varsayılan.
+     * @param autoHideMs 0 ise otomatik kapanmaz.
+     * @param showWhenLocked telefon kilitliyken, kilit ekranını örten arama ekranının üstünde de görünür.
+     *   Ekranı açmaz, kilidi kaldırmaz.
+     */
+    @Suppress("DEPRECATION") // FLAG_SHOW_WHEN_LOCKED: yerine gelen API yalnızca Activity içindir
+    fun show(
+        context: Context,
+        content: BannerContent,
+        savedTop: Float?,
+        autoHideMs: Long = 0L,
+        showWhenLocked: Boolean = false,
+    ) {
         if (!canShow(context)) return
         val ctx = context.applicationContext
         appContext = ctx
@@ -52,9 +76,16 @@ object OverlayBanner {
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            y = dp(ctx, 48)
+            if (showWhenLocked) flags = flags or WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
         }
         val v = buildView(ctx, content, wm, lp)
+        val dm = ctx.resources.displayMetrics
+        v.measure(
+            View.MeasureSpec.makeMeasureSpec(dm.widthPixels, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(dm.heightPixels, View.MeasureSpec.AT_MOST),
+        )
+        val top = if (isPortrait(ctx)) ((savedTop ?: DEFAULT_TOP) * dm.heightPixels).toInt() else dp(ctx, 8)
+        lp.y = top.coerceIn(0, maxOf(0, dm.heightPixels - v.measuredHeight))
         try {
             wm.addView(v, lp)
             view = v
@@ -80,6 +111,9 @@ object OverlayBanner {
         view = null
         params = null
     }
+
+    private fun isPortrait(ctx: Context): Boolean =
+        ctx.resources.displayMetrics.run { heightPixels >= widthPixels }
 
     private fun dp(ctx: Context, value: Int): Int =
         TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value.toFloat(), ctx.resources.displayMetrics).toInt()
@@ -158,14 +192,16 @@ object OverlayBanner {
             body.addView(label)
             body.addView(valueView)
         }
-        val maxH = (ctx.resources.displayMetrics.heightPixels * 0.35f).toInt()
-        val scroll = MaxHeightScrollView(ctx, maxH).apply {
+        val scroll = ScrollView(ctx).apply {
             isVerticalScrollBarEnabled = true
             addView(body)
         }
         card.addView(scroll)
 
-        val root = LinearLayout(ctx).apply {
+        // Sınır başlık dahil tüm banner içindir; sığmayan içerik kaydırılır.
+        val maxH = (ctx.resources.displayMetrics.heightPixels *
+            if (isPortrait(ctx)) MAX_HEIGHT else MAX_HEIGHT_LANDSCAPE).toInt()
+        val root = MaxHeightLayout(ctx, maxH).apply {
             setPadding(pad, 0, pad, 0)
             addView(card, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         }
@@ -173,19 +209,32 @@ object OverlayBanner {
         // Dikey sürükleme (başlıktan)
         var startY = 0
         var touchY = 0f
+        var dragging = false
+        val touchSlop = ViewConfiguration.get(ctx).scaledTouchSlop
         header.setOnTouchListener { _, e ->
             when (e.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     startY = lp.y
                     touchY = e.rawY
+                    dragging = false
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
+                    if (!dragging && abs(e.rawY - touchY) < touchSlop) return@setOnTouchListener true
+                    dragging = true
                     val maxY = ctx.resources.displayMetrics.heightPixels - root.height
                     lp.y = (startY + (e.rawY - touchY).toInt()).coerceIn(0, maxOf(0, maxY))
                     try {
                         wm.updateViewLayout(root, lp)
                     } catch (_: Exception) {
+                    }
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    // Yalnızca dikey ekrandaki konum hatırlanır
+                    if (dragging && isPortrait(ctx)) {
+                        val top = lp.y.toFloat() / ctx.resources.displayMetrics.heightPixels
+                        saveScope.launch { AppSettings.setBannerTop(ctx, top) }
                     }
                     true
                 }
@@ -195,7 +244,7 @@ object OverlayBanner {
         return root
     }
 
-    private class MaxHeightScrollView(ctx: Context, private val maxH: Int) : ScrollView(ctx) {
+    private class MaxHeightLayout(ctx: Context, private val maxH: Int) : LinearLayout(ctx) {
         override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
             super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(maxH, MeasureSpec.AT_MOST))
         }

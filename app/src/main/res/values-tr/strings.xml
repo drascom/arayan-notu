@@ -7,6 +7,7 @@
     <string name="grant">İzin ver</string>
     <string name="granted">Verildi</string>
     <string name="not_granted">Verilmedi</string>
+    <string name="optional">İsteğe bağlı</string>
     <string name="perm_contacts">Rehber</string>
     <string name="perm_contacts_desc">Arayan kişiyi bulmak, adını ve aşağıda seçtiğiniz rehber alanlarını okumak için gerekli.</string>
     <string name="perm_phone">Telefon durumu</string>
@@ -17,13 +18,16 @@
     <string name="perm_role_desc">Gelen numarayı görmek için gerekli. Aramalar asla engellenmez.</string>
     <string name="perm_role_unavailable">Bu cihazda desteklenmiyor</string>
     <string name="perm_battery">Pil optimizasyonu</string>
-    <string name="perm_battery_desc">İsteğe bağlı. Muaf tutmak bazı telefonlarda banner\'ı daha güvenilir yapar. Listeyi açıp \"Optimize etme\"yi seçin.</string>
+    <string name="perm_battery_desc">İsteğe bağlı; bazı telefonlarda banner\'ı daha güvenilir yapar. Açılan listede üstteki menüden \"Tüm uygulamalar\"ı seçin, Arayan Notu\'nu bulup \"Optimize etme\"yi seçin. Huawei/Xiaomi\'de asıl gereken \"Otomatik başlatma\" ayarıdır.</string>
     <string name="setting_ringing">Çalarken göster</string>
     <string name="setting_ringing_desc">Telefon çalmaya başlayınca notu göster.</string>
     <string name="setting_answered">Açınca göster</string>
     <string name="setting_answered_desc">Görüşme süresince notu ekranda tut.</string>
+    <string name="setting_lock_screen">Kilit ekranında göster</string>
+    <string name="setting_lock_screen_desc">Kapalıyken telefon kilitliyse banner çıkmaz.</string>
     <string name="test_button">Test et (kişi seç)</string>
     <string name="test_desc">Seçilen kişinin banner\'ını yukarıdaki ayarlarla 10 saniye gösterir.</string>
+    <string name="banner_move_hint">Banner\'ı başlığından sürükleyerek taşıyabilirsiniz; konumu hatırlanır.</string>
     <string name="test_no_note">Bu kişi için mevcut ayarlarla gösterilecek bilgi yok.</string>
     <string name="test_need_perms">Önce rehber ve üstte gösterme izinlerini verin.</string>
     <string name="privacy_text">Arayan Notu tamamen cihazınızda çalışır. Gelen numara ve eşleşen kişinin rehber bilgileri (ad, fotoğraf, not, şirket, ünvan, takma ad, gruplar, e-posta, adres, doğum günü, web sitesi, ilişki ve numara etiketi) yalnızca banner\'ı göstermek için okunur. Rehber bilgileri kaydedilmez; son arayan numara cihazda geçici olarak tutulur. Hiçbir veri bize veya üçüncü taraflara gönderilmez. Uygulamanın internet izni yoktur.</string>

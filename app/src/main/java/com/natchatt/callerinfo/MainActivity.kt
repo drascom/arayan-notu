@@ -122,7 +122,7 @@ private fun SettingsScreen() {
             if (note == null) {
                 Toast.makeText(ctx, R.string.test_no_note, Toast.LENGTH_SHORT).show()
             } else {
-                OverlayBanner.show(ctx, note, autoHideMs = 10_000L)
+                OverlayBanner.show(ctx, note, current.bannerTop, autoHideMs = 10_000L)
             }
         }
     }
@@ -176,9 +176,15 @@ private fun SettingsScreen() {
             ) {
                 roleLauncher.launch(roleManager.createRequestRoleIntent(RoleManager.ROLE_CALL_SCREENING))
             }
-            PermissionRow(R.string.perm_battery, R.string.perm_battery_desc, batteryOk) {
+            PermissionRow(R.string.perm_battery, R.string.perm_battery_desc, batteryOk, optional = true) {
                 // Play uyumu için doğrudan muafiyet isteği yerine sistem listesi açılır.
-                ctx.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                try {
+                    ctx.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                } catch (_: ActivityNotFoundException) {
+                    ctx.startActivity(
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
+                    )
+                }
             }
 
             SectionTitle(stringResource(R.string.section_settings))
@@ -187,6 +193,9 @@ private fun SettingsScreen() {
             }
             SwitchRow(R.string.setting_answered, R.string.setting_answered_desc, settings.showWhenAnswered) {
                 scope.launch { AppSettings.setShowWhenAnswered(ctx, it) }
+            }
+            SwitchRow(R.string.setting_lock_screen, R.string.setting_lock_screen_desc, settings.showOnLockScreen) {
+                scope.launch { AppSettings.setShowOnLockScreen(ctx, it) }
             }
 
             SectionTitle(stringResource(R.string.section_fields))
@@ -208,6 +217,7 @@ private fun SettingsScreen() {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
                     Text(stringResource(R.string.test_desc), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.banner_move_hint), style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.padding(4.dp))
                     Button(onClick = {
                         if (!contactsOk || !overlayOk) {
@@ -245,6 +255,7 @@ private fun PermissionRow(
     isGranted: Boolean,
     enabled: Boolean = true,
     statusOverride: String? = null,
+    optional: Boolean = false,
     onRequest: () -> Unit,
 ) {
     Card(Modifier.fillMaxWidth()) {
@@ -253,9 +264,19 @@ private fun PermissionRow(
                 Text(stringResource(titleRes), style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(descRes), style = MaterialTheme.typography.bodySmall)
                 Text(
-                    statusOverride ?: stringResource(if (isGranted) R.string.granted else R.string.not_granted),
+                    statusOverride ?: stringResource(
+                        when {
+                            isGranted -> R.string.granted
+                            optional -> R.string.optional
+                            else -> R.string.not_granted
+                        }
+                    ),
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (isGranted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                    color = when {
+                        isGranted -> MaterialTheme.colorScheme.primary
+                        optional -> MaterialTheme.colorScheme.onSurfaceVariant
+                        else -> MaterialTheme.colorScheme.error
+                    },
                 )
             }
             Spacer(Modifier.width(12.dp))

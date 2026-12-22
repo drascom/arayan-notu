@@ -31,7 +31,7 @@ Arama kaydına (call log), mesajlara ve görüşme sesine erişilmez. Aramalar e
 
 | Veri | Ne zaman silinir |
 |---|---|
-| Ayarlarınız (banner'ın ne zaman, hangi kişilerde ve hangi alanlarla gösterileceği) | Uygulama verilerini temizlediğinizde veya uygulamayı kaldırdığınızda |
+| Ayarlarınız (banner'ın ne zaman, hangi kişilerde ve hangi alanlarla gösterileceği, konumu ve kilit ekranında görünüp görünmeyeceği) | Uygulama verilerini temizlediğinizde veya uygulamayı kaldırdığınızda |
 | Son gelen aramanın numarası ve zamanı | Uygulama aramanın bittiğini algıladığında |
 | Son telefon durumu (çalıyor, görüşmede, boşta) | Her değişiklikte üzerine yazılır; uygulama verileri temizlendiğinde veya uygulama kaldırıldığında silinir |
 
@@ -54,7 +54,7 @@ Pil optimizasyonu muafiyeti isteğe bağlıdır. İzinleri ve rolü Android ayar
 
 ### Paylaşım ve güvenlik
 
-Verileriniz toplanmaz, satılmaz veya paylaşılmaz. Saklanan veriler, Android'in uygulamaya ayırdığı özel depolama alanında tutulur. Banner, ekranınızı gören kişiler tarafından da görülebilir; hangi alanların gösterileceğini ayarlardan seçebilirsiniz.
+Verileriniz toplanmaz, satılmaz veya paylaşılmaz. Saklanan veriler, Android'in uygulamaya ayırdığı özel depolama alanında tutulur. Banner, ekranınızı gören kişiler tarafından da görülebilir; hangi alanların gösterileceğini ayarlardan seçebilirsiniz. Banner, kişinin notu dahil, varsayılan olarak telefon kilitliyken gelen aramada da görünebilir; bunu ayarlardan kapatabilirsiniz.
 
 Yayıncı verilerinize erişemediği için bizde silinecek veya size iletilecek bir kayıt bulunmaz.
 
@@ -91,7 +91,7 @@ The app does not access your call log, messages or call audio. It does not block
 
 | Data | When it is deleted |
 |---|---|
-| Your settings (when, for which contacts and with which fields the banner is shown) | When you clear the app's data or uninstall the app |
+| Your settings (when, for which contacts and with which fields the banner is shown, its position, and whether it appears on the lock screen) | When you clear the app's data or uninstall the app |
 | The number and time of the last incoming call | When the app detects that the call has ended |
 | The last phone state (ringing, in a call, idle) | Overwritten on every change; deleted when you clear the app's data or uninstall the app |
 
@@ -114,7 +114,7 @@ The battery optimization exemption is optional. You can withdraw permissions and
 
 ### Sharing and security
 
-Your data is not collected, sold or shared. Stored data is kept in the private storage Android assigns to the app. The banner can be seen by anyone who can see your screen; you can choose which fields it shows in settings.
+Your data is not collected, sold or shared. Stored data is kept in the private storage Android assigns to the app. The banner can be seen by anyone who can see your screen; you can choose which fields it shows in settings. By default, the banner, including the contact's note, can also appear during a call while the phone is locked; you can turn this off in settings.
 
 Because the publisher has no access to your data, we hold no records to delete or provide to you.
 

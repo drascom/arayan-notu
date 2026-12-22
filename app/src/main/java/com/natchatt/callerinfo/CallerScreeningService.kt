@@ -38,7 +38,11 @@ class CallerScreeningService : CallScreeningService() {
             // READ_PHONE_STATE yoksa arama bitişi öğrenilemez; banner süreyle kapanır.
             val canSeeCallEnd = ContextCompat.checkSelfPermission(ctx, Manifest.permission.READ_PHONE_STATE) ==
                 PackageManager.PERMISSION_GRANTED
-            OverlayBanner.show(ctx, note, autoHideMs = if (canSeeCallEnd) 0L else NO_PHONE_STATE_HIDE_MS)
+            OverlayBanner.show(
+                ctx, note, settings.bannerTop,
+                autoHideMs = if (canSeeCallEnd) 0L else NO_PHONE_STATE_HIDE_MS,
+                showWhenLocked = settings.showOnLockScreen,
+            )
         }
     }
 

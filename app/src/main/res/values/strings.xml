@@ -7,6 +7,7 @@
     <string name="grant">Grant</string>
     <string name="granted">Granted</string>
     <string name="not_granted">Not granted</string>
+    <string name="optional">Optional</string>
     <string name="perm_contacts">Contacts</string>
     <string name="perm_contacts_desc">Required to find the caller and read their name and the contact fields you select below.</string>
     <string name="perm_phone">Phone state</string>
@@ -17,13 +18,16 @@
     <string name="perm_role_desc">Lets the app see the incoming number. Calls are never blocked.</string>
     <string name="perm_role_unavailable">Not supported on this device</string>
     <string name="perm_battery">Battery optimization</string>
-    <string name="perm_battery_desc">Optional. Exempting the app makes the banner more reliable on some phones. Open the list and choose \"Don\'t optimize\".</string>
+    <string name="perm_battery_desc">Optional; makes the banner more reliable on some phones. In the list that opens, choose \"All apps\" from the menu at the top, find Caller Note and select \"Don\'t optimize\". On Huawei/Xiaomi, what matters is the \"Auto-launch\" / \"Autostart\" setting.</string>
     <string name="setting_ringing">Show while ringing</string>
     <string name="setting_ringing_desc">Show the note as soon as the call rings.</string>
     <string name="setting_answered">Show when answered</string>
     <string name="setting_answered_desc">Keep the note on screen during the call.</string>
+    <string name="setting_lock_screen">Show on lock screen</string>
+    <string name="setting_lock_screen_desc">When off, the banner doesn\'t appear while the phone is locked.</string>
     <string name="test_button">Test (pick a contact)</string>
     <string name="test_desc">Shows the selected contact\'s banner for 10 seconds using the settings above.</string>
+    <string name="banner_move_hint">Drag the banner by its header to move it; its position is remembered.</string>
     <string name="test_no_note">Nothing to show for this contact with the current settings.</string>
     <string name="test_need_perms">Grant contacts and overlay permissions first.</string>
     <string name="privacy_text">Caller Note works entirely on your device. The incoming number and the matching contact\'s details (name, photo, note, company, job title, nickname, groups, email, address, birthday, website, relation and number label) are read only to show the banner. Contact details are not saved; the last incoming number is kept temporarily on the device. Nothing is sent to us or to third parties. The app has no internet permission.</string>

@@ -53,7 +53,7 @@ class PhoneStateReceiver : BroadcastReceiver() {
                 if (OverlayBanner.isShowing) return@launch
                 val number = CallStore.recentIncomingNumber(ctx) ?: return@launch
                 val note = withContext(Dispatchers.IO) { ContactNotes.forNumber(ctx, number, settings) } ?: return@launch
-                OverlayBanner.show(ctx, note)
+                OverlayBanner.show(ctx, note, settings.bannerTop, showWhenLocked = settings.showOnLockScreen)
             } finally {
                 pending.finish()
             }
