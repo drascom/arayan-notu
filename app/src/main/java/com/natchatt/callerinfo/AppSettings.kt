@@ -1,4 +1,4 @@
-package com.drascom.arayannotu
+package com.natchatt.callerinfo
 
 import android.content.Context
 import androidx.annotation.StringRes

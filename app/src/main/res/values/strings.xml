@@ -8,7 +8,7 @@
     <string name="granted">Granted</string>
     <string name="not_granted">Not granted</string>
     <string name="perm_contacts">Contacts</string>
-    <string name="perm_contacts_desc">Required to read the note field of the calling contact.</string>
+    <string name="perm_contacts_desc">Required to find the caller and read their name and the contact fields you select below.</string>
     <string name="perm_phone">Phone state</string>
     <string name="perm_phone_desc">Used to know when a call is answered or ended. The number is not read from here.</string>
     <string name="perm_overlay">Display over other apps</string>
@@ -26,7 +26,9 @@
     <string name="test_desc">Shows the selected contact\'s banner for 10 seconds using the settings above.</string>
     <string name="test_no_note">Nothing to show for this contact with the current settings.</string>
     <string name="test_need_perms">Grant contacts and overlay permissions first.</string>
-    <string name="privacy_text">Caller Note works entirely on your device. Contact notes and phone numbers are only read locally to show the banner; nothing is collected, stored on a server or shared. The app has no internet permission.</string>
+    <string name="privacy_text">Caller Note works entirely on your device. The incoming number and the matching contact\'s details (name, photo, note, company, job title, nickname, groups, email, address, birthday, website, relation and number label) are read only to show the banner. Contact details are not saved; the last incoming number is kept temporarily on the device. Nothing is sent to us or to third parties. The app has no internet permission.</string>
+    <string name="privacy_policy_url">https://natchatt.com/caller-note/privacy</string>
+    <string name="privacy_policy">Privacy policy</string>
     <string name="close">Close</string>
     <string name="section_fields">Information to show</string>
     <string name="fields_desc">Choose which contact fields appear on the banner. The banner is shown only if at least one selected field (other than photo and name) has a value.</string>

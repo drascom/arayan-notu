@@ -1,7 +1,8 @@
-package com.drascom.arayannotu
+package com.natchatt.callerinfo
 
 import android.Manifest
 import android.app.role.RoleManager
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -21,9 +22,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -34,9 +40,12 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -77,6 +86,11 @@ class MainActivity : ComponentActivity() {
                 SettingsScreen()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        CallStore.recentIncomingNumber(this) // süresi geçmiş numarayı siler
     }
 }
 
@@ -123,7 +137,18 @@ private fun SettingsScreen() {
     val roleOk = remember(refresh) { roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING) }
     val batteryOk = remember(refresh) { powerManager.isIgnoringBatteryOptimizations(ctx.packageName) }
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) }) { padding ->
+    // Uçtan uca çizimde yatayda içerik kamera çentiğinin altında kalmasın
+    val cutout = WindowInsets.displayCutout
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                windowInsets = TopAppBarDefaults.windowInsets
+                    .union(cutout.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)),
+            )
+        },
+        contentWindowInsets = ScaffoldDefaults.contentWindowInsets.union(cutout),
+    ) { padding ->
         Column(
             Modifier
                 .fillMaxSize()
@@ -196,6 +221,14 @@ private fun SettingsScreen() {
 
             SectionTitle(stringResource(R.string.section_privacy))
             Text(stringResource(R.string.privacy_text), style = MaterialTheme.typography.bodyMedium)
+            val privacyUrl = stringResource(R.string.privacy_policy_url)
+            TextButton(onClick = {
+                try {
+                    ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(privacyUrl)))
+                } catch (_: ActivityNotFoundException) {
+                    Toast.makeText(ctx, privacyUrl, Toast.LENGTH_LONG).show()
+                }
+            }) { Text(stringResource(R.string.privacy_policy)) }
         }
     }
 }

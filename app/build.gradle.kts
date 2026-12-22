@@ -14,15 +14,15 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "com.drascom.arayannotu"
-    compileSdk = 35
+    namespace = "com.natchatt.callerinfo"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.drascom.arayannotu"
+        applicationId = "com.natchatt.callerinfo"
         minSdk = 29
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
     }
 
     signingConfigs {

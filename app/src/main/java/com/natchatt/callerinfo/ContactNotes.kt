@@ -1,4 +1,4 @@
-package com.drascom.arayannotu
+package com.natchatt.callerinfo
 
 import android.Manifest
 import android.content.Context
@@ -75,7 +75,10 @@ object ContactNotes {
         lookupPhoneLabel: String?,
     ): BannerContent? {
         val fields = settings.fields
-        val data = readData(context, contactId)
+        // Yalnızca seçili alanlar okunur; "yalnızca notu olanlar" açıksa not koşul için gerekir.
+        val needed = fields.filterTo(mutableSetOf()) { it.isInfo }
+        if (settings.onlyWithNote) needed += BannerField.NOTE
+        val data = readData(context, contactId, needed)
         if (lookupPhoneLabel != null) data[BannerField.PHONE_LABEL] = linkedSetOf(lookupPhoneLabel)
 
         if (settings.onlyWithNote && data[BannerField.NOTE].isNullOrEmpty()) return null
@@ -100,9 +103,29 @@ object ContactNotes {
         null
     }
 
-    /** Kişinin tüm raw contact'larındaki alanları toplar (boş ve tekrarlananlar atılır). */
-    private fun readData(context: Context, contactId: Long): MutableMap<BannerField, LinkedHashSet<String>> {
+    private fun mimeType(field: BannerField): String? = when (field) {
+        BannerField.PHOTO, BannerField.NAME -> null // kişi sorgusundan gelir
+        BannerField.NOTE -> CommonDataKinds.Note.CONTENT_ITEM_TYPE
+        BannerField.COMPANY, BannerField.JOB_TITLE -> CommonDataKinds.Organization.CONTENT_ITEM_TYPE
+        BannerField.NICKNAME -> CommonDataKinds.Nickname.CONTENT_ITEM_TYPE
+        BannerField.GROUPS -> CommonDataKinds.GroupMembership.CONTENT_ITEM_TYPE
+        BannerField.EMAIL -> CommonDataKinds.Email.CONTENT_ITEM_TYPE
+        BannerField.ADDRESS -> CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE
+        BannerField.BIRTHDAY -> CommonDataKinds.Event.CONTENT_ITEM_TYPE
+        BannerField.WEBSITE -> CommonDataKinds.Website.CONTENT_ITEM_TYPE
+        BannerField.RELATION -> CommonDataKinds.Relation.CONTENT_ITEM_TYPE
+        BannerField.PHONE_LABEL -> CommonDataKinds.Phone.CONTENT_ITEM_TYPE
+    }
+
+    /** Kişinin tüm raw contact'larından yalnızca [needed] alanlarını toplar (boş ve tekrarlananlar atılır). */
+    private fun readData(
+        context: Context,
+        contactId: Long,
+        needed: Set<BannerField>,
+    ): MutableMap<BannerField, LinkedHashSet<String>> {
         val out = LinkedHashMap<BannerField, LinkedHashSet<String>>()
+        val mimeTypes = needed.mapNotNull(::mimeType).distinct()
+        if (mimeTypes.isEmpty()) return out
         fun add(f: BannerField, v: String?) {
             v?.trim()?.takeIf { it.isNotEmpty() }?.let { out.getOrPut(f) { LinkedHashSet() }.add(it) }
         }
@@ -113,8 +136,9 @@ object ContactNotes {
         context.contentResolver.query(
             ContactsContract.Data.CONTENT_URI,
             arrayOf(ContactsContract.Data.MIMETYPE, d, ContactsContract.Data.DATA2, ContactsContract.Data.DATA3, ContactsContract.Data.DATA4),
-            "${ContactsContract.Data.CONTACT_ID} = ?",
-            arrayOf(contactId.toString()),
+            "${ContactsContract.Data.CONTACT_ID} = ? AND " +
+                "${ContactsContract.Data.MIMETYPE} IN (${mimeTypes.joinToString(",") { "?" }})",
+            arrayOf(contactId.toString(), *mimeTypes.toTypedArray()),
             null,
         )?.use { c ->
             while (c.moveToNext()) {

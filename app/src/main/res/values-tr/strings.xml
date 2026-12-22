@@ -8,7 +8,7 @@
     <string name="granted">Verildi</string>
     <string name="not_granted">Verilmedi</string>
     <string name="perm_contacts">Rehber</string>
-    <string name="perm_contacts_desc">Arayan kişinin rehberdeki not alanını okumak için gerekli.</string>
+    <string name="perm_contacts_desc">Arayan kişiyi bulmak, adını ve aşağıda seçtiğiniz rehber alanlarını okumak için gerekli.</string>
     <string name="perm_phone">Telefon durumu</string>
     <string name="perm_phone_desc">Aramanın açıldığını/bittiğini anlamak için kullanılır. Numara buradan okunmaz.</string>
     <string name="perm_overlay">Diğer uygulamaların üzerinde göster</string>
@@ -26,7 +26,9 @@
     <string name="test_desc">Seçilen kişinin banner\'ını yukarıdaki ayarlarla 10 saniye gösterir.</string>
     <string name="test_no_note">Bu kişi için mevcut ayarlarla gösterilecek bilgi yok.</string>
     <string name="test_need_perms">Önce rehber ve üstte gösterme izinlerini verin.</string>
-    <string name="privacy_text">Arayan Notu tamamen cihazınızda çalışır. Rehber notları ve telefon numaraları yalnızca banner\'ı göstermek için yerel olarak okunur; hiçbir veri toplanmaz, sunucuya gönderilmez veya paylaşılmaz. Uygulamanın internet izni yoktur.</string>
+    <string name="privacy_text">Arayan Notu tamamen cihazınızda çalışır. Gelen numara ve eşleşen kişinin rehber bilgileri (ad, fotoğraf, not, şirket, ünvan, takma ad, gruplar, e-posta, adres, doğum günü, web sitesi, ilişki ve numara etiketi) yalnızca banner\'ı göstermek için okunur. Rehber bilgileri kaydedilmez; son arayan numara cihazda geçici olarak tutulur. Hiçbir veri bize veya üçüncü taraflara gönderilmez. Uygulamanın internet izni yoktur.</string>
+    <string name="privacy_policy_url">https://natchatt.com/tr/caller-note/privacy</string>
+    <string name="privacy_policy">Gizlilik politikası</string>
     <string name="close">Kapat</string>
     <string name="section_fields">Gösterilecek bilgiler</string>
     <string name="fields_desc">Banner\'da hangi rehber alanlarının görüneceğini seçin. Banner yalnızca seçili alanlardan (fotoğraf ve ad hariç) en az biri doluysa gösterilir.</string>

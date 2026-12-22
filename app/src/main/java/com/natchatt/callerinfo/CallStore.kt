@@ -1,4 +1,4 @@
-package com.drascom.arayannotu
+package com.natchatt.callerinfo
 
 import android.content.Context
 import androidx.core.content.edit
@@ -26,11 +26,14 @@ object CallStore {
         }
     }
 
+    /** Süresi geçmemiş son numara; süresi geçmişse kaydı siler ve null döner. */
     fun recentIncomingNumber(context: Context): String? {
         val p = prefs(context)
         val number = p.getString(KEY_NUMBER, null) ?: return null
         val age = System.currentTimeMillis() - p.getLong(KEY_NUMBER_TIME, 0L)
-        return if (age in 0..NUMBER_TTL_MS) number else null
+        if (age in 0..NUMBER_TTL_MS) return number
+        clearNumber(context)
+        return null
     }
 
     fun clearNumber(context: Context) {
