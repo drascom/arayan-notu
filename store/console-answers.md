@@ -6,7 +6,7 @@
 - **Cevap (Console'a girilecek adres):** https://natchatt.com/caller-note/privacy
 - **Türkçe sayfa:** https://natchatt.com/tr/caller-note/privacy
 - **İletişim:** support@natchatt.com
-- **Play'e göndermeden önce yayında olmalı:** İki sayfa da henüz yayında değil. Metin `PRIVACY.md` ile aynı olmalı. PDF olamaz, bölge kısıtlaması bulunamaz.
+- **Durum:** İki sayfa da 22 Aralık 2026'da yayına alındı. Metin `PRIVACY.md` ile aynı olmalı. PDF olamaz, bölge kısıtlaması bulunamaz.
 - **Uygulama içi:** `MainActivity` kısa bir gizlilik metni ve "Gizlilik politikası" bağlantısı gösteriyor. Uygulama dili Türkçe ise Türkçe sayfa, diğer dillerde İngilizce sayfa açılır.
 
 ## Data safety

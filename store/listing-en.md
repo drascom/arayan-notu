@@ -12,7 +12,7 @@ See your contact note and details for the caller when your phone rings.
 
 ## Full description
 ```text
-Caller Note shows the note you saved for a contact in a banner at the top of the screen when that person calls. You can remember who they are and what you need to discuss before you answer.
+Caller Note shows the note you saved for a contact in a banner on the call screen when that person calls. You can remember who they are and what you need to discuss before you answer.
 
 WHAT THE BANNER SHOWS
 You choose which contact fields appear:
@@ -28,7 +28,8 @@ Photo, name, note, company and job title are on by default.
 
 HOW IT WORKS
 • The banner appears while the phone rings, when you answer, or both.
-• Drag it up or down by its header, or close it with the X.
+• Drag it up or down by its header, or close it with the X. Its position is remembered.
+• It also appears for calls received while the phone is locked; you can turn this off in settings.
 • Long notes scroll inside the banner.
 • The banner closes when the call ends.
 • You can limit it to contacts that have a note.

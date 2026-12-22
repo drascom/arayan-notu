@@ -12,7 +12,7 @@ Gelen aramada, arayan kişinin rehberinizdeki notunu ve bilgilerini gösterir.
 
 ## Tam açıklama
 ```text
-Arayan Notu, telefonunuz çaldığında arayan kişi için rehberinize yazdığınız notu ekranın üstünde bir banner olarak gösterir. Böylece kiminle, hangi konuda konuşacağınızı telefonu açmadan hatırlarsınız.
+Arayan Notu, telefonunuz çaldığında arayan kişi için rehberinize yazdığınız notu arama ekranında bir banner olarak gösterir. Böylece kiminle, hangi konuda konuşacağınızı telefonu açmadan hatırlarsınız.
 
 BANNER'DA NELER GÖRÜNÜR
 Göstermek istediğiniz rehber alanlarını siz seçersiniz:
@@ -28,7 +28,8 @@ Başlangıçta fotoğraf, ad, not, şirket ve ünvan açıktır.
 
 NASIL ÇALIŞIR
 • Banner telefon çalarken, arama açılınca veya her ikisinde gösterilir.
-• Başlığından tutup yukarı veya aşağı taşıyabilir, X ile kapatabilirsiniz.
+• Başlığından tutup yukarı veya aşağı taşıyabilir, X ile kapatabilirsiniz; konumu hatırlanır.
+• Telefon kilitliyken gelen aramalarda da görünür; ayarlardan kapatabilirsiniz.
 • Uzun notlar banner içinde kaydırılır.
 • Arama bitince banner kapanır.
 • İsterseniz yalnızca notu olan kişilerde gösterilir.

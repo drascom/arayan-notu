@@ -1,24 +1,24 @@
 # Arayan Notu (Caller Note)
 
-Gelen aramada, arayan kişinin rehberdeki notunu ve seçilen diğer bilgilerini ekranın üstünde banner olarak gösteren Android uygulaması.
+Gelen aramada, arayan kişinin rehberdeki notunu ve seçilen diğer bilgilerini arama ekranında banner olarak gösteren Android uygulaması.
 
-Paket: `com.natchatt.callerinfo` · Sürüm: 1.0.0 (henüz yayımlanmadı) · Android 10+ (minSdk 29, targetSdk 36)
+Paket: `com.natchatt.callerinfo` · Sürüm: 1.0.0 · Android 10+ (minSdk 29, targetSdk 36)
 
 ## Ne yapar
 - Telefon çalarken ve/veya arama açılınca kişinin seçilen rehber bilgilerini gösterir (ayarlardan seçilir, ikisi de varsayılan açık).
-- Banner kaydırılabilir, başlığından dikey sürüklenebilir, X ile kapatılır; arama bitince otomatik kapanır (telefon durumu izni yoksa 60 sn sonra).
+- Banner kaydırılabilir, başlığından dikey sürüklenebilir (konumu hatırlanır), X ile kapatılır; kilit ekranında da görünür (ayarlardan kapatılabilir); arama bitince otomatik kapanır (telefon durumu izni yoksa 60 sn sonra).
 - Alanlar: fotoğraf, ad, not, şirket, ünvan (varsayılan açık); takma ad, gruplar, e-posta, adres, doğum günü, web sitesi, ilişki, numara etiketi (varsayılan kapalı).
 - Fotoğraf ve ad dışında seçili alanlardan en az biri doluysa gösterilir. "Yalnızca notu olan kişilerde göster" seçeneği vardır. Giden aramalarda gösterilmez.
 - "Test et" ile rehberden kişi seçip banner'ı 10 sn görebilirsiniz.
 
 ## Kurulum (APK)
-Şu an indirilebilen tek sürüm v0.1.0 önizlemesidir.
-
-1. [v0.1.0 sürüm sayfasından](https://github.com/drascom/arayan-notu/releases/tag/v0.1.0) `arayan-notu-v0.1.0.apk` dosyasını indirin.
+1. [Son sürüm sayfasından](https://github.com/drascom/arayan-notu/releases/latest) `arayan-notu-v1.0.0.apk` dosyasını indirin.
 2. Android'de istendiğinde tarayıcı/dosya yöneticisi için **"Bilinmeyen kaynaklardan yükleme"**ye izin verin.
 3. APK'yı açıp kurun, uygulamayı açın ve istenen izinleri verin.
 
-> v0.1.0 **debug imzalı bir önizlemedir** ve eski paket adını (`com.drascom.arayannotu`) kullanır. 1.0.0'ın paket adı farklı olduğundan v0.1.0 ona güncellenmez; yeni sürüm ayrı uygulama olarak kurulur. Yeni sürüme geçerken v0.1.0'ı kaldırın. Ayarlar aktarılmaz.
+> **v0.1.0 kullananlar:** Paket adı değiştiği için 1.0.0 ayrı uygulama olarak kurulur. Önce v0.1.0'ı kaldırın; ayarlar aktarılmaz.
+>
+> Buradaki APK ile Google Play sürümünün imzası farklıdır. Play sürümüne geçmek için önce bu sürümü kaldırmanız gerekir.
 
 **Huawei / Xiaomi (ve benzeri) cihazlar:** Ayarlar'da uygulama için **"Uygulama başlatma" / "Otomatik başlatma"** iznini açın (ve pil kısıtlamasını kaldırın); aksi halde sistem uygulamayı durdurabilir ve banner görünmeyebilir.
 
